@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para mi vieja querida</title>
+<meta name="claude:search" content="Tarjeta de Navidad interactiva en español. Una noche nevada con un gran regalo rojo que se abre al tocarlo; dentro hay seis tarjetas ilustradas con un mensaje de cariño y agradecimiento, y una cajita de música con Noche de paz. También: postal navideña, carta digital, regalo virtual.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--rojo:#c8202f;--vino:#8f1022;--nieve:#fff7f3;--tinta:#3a0d16;--rosa:#ffc9bd}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#12344d;color:var(--nieve);font:17px/1.55 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+[hidden]{display:none!important}
+
+/* Portada */
+#portada{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(36px,9vh,90px) 20px 22px;transition:opacity .7s}
+#escena{position:absolute;inset:0;width:100%;height:100%}
+#portada h1{position:relative;font-size:clamp(42px,8vw,76px);text-align:center;max-width:12em}
+#regalo{position:relative;background:none;border:0;padding:0;display:grid;justify-items:center;gap:8px;color:var(--tinta);border-radius:20px}
+#regalo svg{height:min(47vh,410px);max-width:86vw;overflow:visible;display:block}
+#regalo:focus-visible{outline-color:var(--rojo)}
+#caja{transform-origin:160px 310px;animation:mece 3.6s ease-in-out infinite}
+#tapa{transform-origin:270px 130px;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+#regalo:hover #tapa{transform:translateY(-8px) rotate(2deg)}
+#luz{opacity:0;transform-origin:160px 140px;transform:scaleY(.2);transition:opacity .5s .15s,transform .8s .15s}
+.abre #caja{animation:none}
+.abre #regalo #tapa{transform:translate(70px,-130px) rotate(38deg)}
+.abre #luz{opacity:1;transform:none}
+.fuera #portada{opacity:0;pointer-events:none}
+@keyframes mece{0%,72%,100%{transform:none}78%{transform:rotate(-2.5deg)}84%{transform:rotate(2.5deg)}90%{transform:rotate(-1.5deg)}95%{transform:rotate(1deg)}}
+
+/* Nieve */
+#nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#cartas #nieve{z-index:0}
+#nieve i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(var(--x),105vh)}}
+
+/* Tarjetas */
+#cartas{position:fixed;inset:0;background:linear-gradient(var(--vino),var(--rojo));display:flex;flex-direction:column;gap:clamp(12px,2.6vh,26px);padding:16px 0 10px;animation:entra .7s both}
+#cartas::after{content:"";position:absolute;left:-60%;right:-60%;bottom:-70px;height:142px;background:var(--nieve);border-radius:50% 50% 0 0/100% 100% 0 0}
+@keyframes entra{from{opacity:0}}
+#pista{--w:min(84vw,430px);margin-top:auto;flex:none;position:relative;z-index:1;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc((100vw - var(--w))/2) 26px;scrollbar-width:none;outline:0}
+#pista::-webkit-scrollbar{display:none}
+article{flex:0 0 var(--w);scroll-snap-align:center;height:min(72vh,590px);background:var(--nieve);color:var(--tinta);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 22px #0000003d}
+article svg{flex:1 1 0;min-height:90px;width:100%;display:block}
+article div{padding:22px 26px 28px;overflow-y:auto;flex:0 1 auto}
+article h2{font-size:clamp(32px,5vw,40px);color:var(--rojo);margin-bottom:10px}
+article p{margin:0 0 .6em;font-size:18px;text-wrap:pretty}
+article p:last-child{margin:0}
+nav{position:relative;z-index:4;display:flex;justify-content:center;align-items:center;gap:14px}
+nav button{height:48px;min-width:48px;border:0;border-radius:24px;background:var(--nieve);color:var(--vino);padding:0 18px}
+nav button:hover{background:var(--rosa)}
+nav button:disabled{opacity:.45;cursor:default}
+nav span{color:#fff;font-weight:600;min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+.extra{margin-top:auto;position:relative;z-index:4;display:flex;justify-content:center;gap:8px}
+.extra button{height:44px;border:0;background:none;color:var(--tinta);text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+@media(max-height:620px){article{height:62vh}article div{padding:14px 22px}#portada h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#nieve{display:none}}
+</style>
+</head>
+<body>
+
+<main id="portada">
+  <svg id="escena" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2c46"/><stop offset=".5" stop-color="#3b5677"/><stop offset=".78" stop-color="#e39a94"/></linearGradient>
+      <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffdcd3"/></linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#cielo)"/>
+    <g id="estrellas" fill="#fff"></g>
+    <path d="M0 540Q180 430 380 510T760 480T1200 520V800H0Z" fill="#a98a9f"/>
+    <path d="M0 590Q240 500 520 570T1200 550V800H0Z" fill="#d9b3b8"/>
+    <g id="lejos"></g>
+    <g transform="translate(200 478)">
+      <path d="M0 50H150V150H0Z" fill="#7d2b33"/><path d="M110 50H150V150H110Z" fill="#5f1c27"/>
+      <path d="M104 -22H126V30H104Z" fill="#5f1c27"/>
+      <path d="M-18 58Q40 4 75 -14Q112 6 168 58Q150 66 130 56Q100 64 75 54Q45 66 20 56Q0 66 -18 58Z" fill="#fff"/>
+      <path d="M22 82H58V116H22ZM72 82H100V150H72Z" fill="#ffd98a"/><path d="M40 82V116M22 99H58" stroke="#7d2b33" stroke-width="4"/>
+    </g>
+    <path d="M0 650Q300 570 620 640T1200 620V800H0Z" fill="#ffeae4"/>
+    <g id="cerca"></g>
+    <path d="M0 716Q320 650 640 690T1200 680V800H0Z" fill="url(#suelo)"/>
+  </svg>
+
+  <h1>Para mi vieja querida</h1>
+
+  <button id="regalo" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 320 330" aria-hidden="true">
+      <defs><linearGradient id="gl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+      <ellipse cx="172" cy="312" rx="150" ry="13" fill="#d99f9c"/>
+      <g id="caja">
+        <path id="luz" d="M52 150L-30 -120H350L268 150Z" fill="url(#gl)"/>
+        <path d="M44 138H276V302Q276 312 266 312H54Q44 312 44 302Z" fill="#d3222f"/>
+        <path d="M214 138H276V302Q276 312 266 312H214Z" fill="#a51526"/>
+        <path d="M44 138H276V152H44Z" fill="#7d0d1c" opacity=".55"/>
+        <path d="M138 138H182V312H138Z" fill="#fff4ec"/><path d="M168 138H182V312H168Z" fill="#f2cfc4"/>
+        <g id="tapa">
+          <path d="M40 88H280Q288 88 288 96V134Q288 142 280 142H40Q32 142 32 134V96Q32 88 40 88Z" fill="#e33340"/>
+          <path d="M216 88H280Q288 88 288 96V134Q288 142 280 142H216Z" fill="#b91a2b"/>
+          <path d="M136 88H184V142H136Z" fill="#fff4ec"/><path d="M170 88H184V142H170Z" fill="#f2cfc4"/>
+          <path d="M158 84C120 92 62 84 66 46C70 10 136 26 158 78Z" fill="#fff4ec"/><path d="M150 78C124 74 92 72 92 52C94 36 130 48 150 78Z" fill="#e8b9ae"/>
+          <path d="M162 84C200 92 258 84 254 46C250 10 184 26 162 78Z" fill="#fff4ec"/><path d="M170 78C196 74 228 72 228 52C226 36 190 48 170 78Z" fill="#e8b9ae"/>
+          <rect x="142" y="62" width="36" height="32" rx="11" fill="#fff"/><path d="M166 62h1q11 0 11 11v10q0 11-11 11h-1Z" fill="#f2cfc4"/>
+        </g>
+        <path d="M160 150Q190 168 200 186" fill="none" stroke="#3a0d16" stroke-width="2"/>
+        <g transform="rotate(9 200 186)"><path d="M186 198L200 180L214 198H262V244H186Z" fill="#fff"/><circle cx="200" cy="192" r="3.5" fill="#a51526"/><text x="224" y="229" text-anchor="middle" font-family="Berkshire Swash,Georgia,serif" font-size="21" fill="#a51526">Ábrelo</text></g>
+      </g>
+    </svg>
+    <span>Toca el regalo</span>
+  </button>
+</main>
+
+<section id="cartas" hidden aria-label="Tarjetas">
+  <div id="pista" tabindex="0" aria-label="Seis tarjetas, desliza para leerlas">
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#163c58"/><path d="M200 34L217 92L276 108L217 124L200 184L183 124L124 108L183 92Z" fill="#ffe3a0"/><path d="M200 34L217 92L276 108L200 108Z" fill="#fff3cf"/><g fill="#fff"><circle cx="70" cy="60" r="3"/><circle cx="110" cy="150" r="2"/><circle cx="320" cy="50" r="3"/><circle cx="345" cy="140" r="2"/><circle cx="40" cy="130" r="2"/></g><path d="M-200 230Q90 170 220 215T600 200V500H-200Z" fill="#fff"/></svg>
+      <div><h2>Viejita</h2><p>No hay palabras que alcancen para decirte lo agradecido que estoy contigo.</p><p>Aun así, hoy quiero intentarlo.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#f6b3a6"/><path d="M-200 212H600V500H-200Z" fill="#8f1022"/><path d="M264 116h22q34 0 34 32t-34 32h-22" fill="none" stroke="#b91a2b" stroke-width="16"/><path d="M130 92H270V190Q270 222 238 222H162Q130 222 130 190Z" fill="#e33340"/><path d="M232 92H270V190Q270 222 238 222H232Z" fill="#b91a2b"/><ellipse cx="200" cy="92" rx="70" ry="13" fill="#5b2418"/><path d="M181 88q-9-13 4-15q12-2 13 10q0 12-17 5ZM203 92q0-13 12-11q12 3 7 13q-8 8-19-2Z" fill="#fff"/><path d="M200 196C158 168 160 134 182 134Q195 134 200 148Q205 134 218 134C240 134 242 168 200 196Z" fill="#fff4ec"/><path d="M176 62q-14-18 0-32t0-30M222 62q-14-18 0-32t0-30" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/></svg>
+      <div><h2>Gracias</h2><p>Por todo lo que me das sin pedir nada a cambio.</p><p>Quizás no te lo digo tanto como debería, pero lo valoro con todo el corazón.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#a9d3dd"/><path d="M-200 200Q100 150 600 196V500H-200Z" fill="#e6f4f5"/><path d="M190 190H212V236H190Z" fill="#5b2418"/><g fill="#1c5a45"><path d="M200 92Q240 170 292 200Q200 222 108 200Q160 170 200 92Z"/><path d="M200 54Q230 120 272 146Q200 166 128 146Q170 120 200 54Z"/><path d="M200 16Q222 72 250 94Q200 110 150 94Q178 72 200 16Z"/></g><g fill="#123f33"><path d="M200 92Q240 170 292 200Q250 210 204 211Z"/><path d="M200 54Q230 120 272 146Q236 156 204 156Z"/><path d="M200 16Q222 72 250 94Q226 102 204 102Z"/></g><g fill="#fff"><path d="M200 16Q214 52 226 68Q210 62 200 72Q190 62 174 68Q186 52 200 16Z"/><path d="M128 146Q146 138 158 126Q166 140 182 138Q160 156 128 146ZM108 200Q130 190 144 178Q156 194 176 190Q150 212 108 200ZM272 146Q254 138 242 126Q234 140 218 138Q240 156 272 146ZM292 200Q270 190 256 178Q244 194 224 190Q250 212 292 200Z"/></g><path d="M-200 236Q160 216 600 238V500H-200Z" fill="#fff"/></svg>
+      <div><h2>Siempre tú</h2><p>Hay personas que están un rato y personas que están siempre. Tú eres de las que están siempre.</p><p>Eres alguien incondicional en mi vida, y siempre lo serás.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#4a1230"/><circle cx="200" cy="70" r="118" fill="#7a2140"/><circle cx="200" cy="70" r="72" fill="#b2443f"/><path d="M166 122Q200 110 234 122V226H166Z" fill="#fff4ec"/><path d="M212 116Q226 118 234 122V226H212Z" fill="#f2cfc4"/><path d="M166 122Q172 150 180 128Q188 170 196 126Q216 136 234 122Q200 108 166 122Z" fill="#fff"/><path d="M200 118V98" stroke="#3a0d16" stroke-width="4"/><path d="M200 22Q232 66 218 90Q200 112 182 90Q168 66 200 22Z" fill="#ffc45e"/><path d="M200 56Q214 78 208 92Q200 102 192 92Q186 78 200 56Z" fill="#fff3cf"/><path d="M-200 222H600V500H-200Z" fill="#2f0a20"/><g fill="#1f6a50"><path d="M190 226Q140 180 92 214Q136 244 190 226ZM210 226Q260 180 308 214Q264 244 210 226Z"/></g><g fill="#e33340"><circle cx="186" cy="226" r="11"/><circle cx="207" cy="230" r="11"/><circle cx="198" cy="214" r="10"/></g></svg>
+      <div><h2>Lo que me cuesta decir</h2><p>Tú sabes que yo no soy de muchas palabras.</p><p>Pero aunque me quede callado, el cariño que te tengo lo llevo siempre conmigo.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#ffd3c8"/><path d="M-200 0Q100 70 600 -6V-200H-200Z" fill="#1c5a45"/><path d="M200 20V62" stroke="#3a0d16" stroke-width="3"/><rect x="184" y="56" width="32" height="22" rx="5" fill="#f1b84b"/><circle cx="200" cy="152" r="78" fill="#d3222f"/><path d="M236 83A78 78 0 0 1 160 219A92 92 0 0 0 236 83Z" fill="#a51526"/><path d="M200 196C148 162 152 118 178 118Q194 118 200 136Q206 118 222 118C248 118 252 162 200 196Z" fill="#fff4ec"/><path d="M142 130Q148 108 164 98" stroke="#ff9c93" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M80 34V96M322 28V120" stroke="#3a0d16" stroke-width="2"/><circle cx="80" cy="118" r="24" fill="#fff"/><circle cx="322" cy="146" r="28" fill="#1f6a50"/></svg>
+      <div><h2>Quiero que lo sepas</h2><p>Quiero que entiendas lo mucho que te quiero.</p><p>No solo hoy porque es Navidad. Te quiero todos los días, también los días en que no te lo digo.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200-200H600V500H-200Z" fill="#c8202f"/><g id="corona"></g><path d="M200 214C172 196 138 200 140 224C142 246 180 238 200 220C220 238 258 246 260 224C262 200 228 196 200 214Z" fill="#fff4ec"/><path d="M194 222L172 258L188 254L200 226L212 254L228 258L206 222Z" fill="#f2cfc4"/><circle cx="200" cy="218" r="10" fill="#fff"/></svg>
+      <div><h2>Te quiero mucho, viejita</h2><p>Si de todo esto te quedas con una sola cosa, que sea esa.</p><p>Gracias por ser parte de mi vida. Feliz Navidad.</p></div>
+    </article>
+  </div>
+  <nav aria-label="Cambiar de tarjeta">
+    <button id="antes">Anterior</button><span id="cuenta" aria-live="polite">1 de 6</span><button id="despues">Siguiente</button>
+  </nav>
+  <div class="extra"><button id="musica">Quitar música</button><button id="cerrar">Cerrar el regalo</button></div>
+</section>
+
+<div id="nieve" aria-hidden="true"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), R=(a,b)=>a+Math.random()*(b-a), B=document.body;
+
+// Escena: estrellas, pinos y nieve
+$('estrellas').innerHTML=Array.from({length:70},()=>`<circle cx="${R(0,1200)}" cy="${R(0,380)}" r="${R(.8,2.4)}" opacity="${R(.4,1)}"/>`).join('');
+const pino=(x,y,s,a,b,luces)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 -14H9V14H-9Z" fill="#5b2418"/>`+
+ [[0,96],[-52,76],[-100,54]].map(([d,w])=>`<path d="M0 ${d-104}Q${w*.4} ${d-32} ${w} ${d-6}Q0 ${d+16} ${-w} ${d-6}Q${-w*.4} ${d-32} 0 ${d-104}Z" fill="${a}"/><path d="M0 ${d-104}Q${w*.4} ${d-32} ${w} ${d-6}Q${w*.5} ${d+4} 6 ${d+5}Z" fill="${b}"/><path d="M${-w} ${d-6}Q${-w*.7} ${d-16} ${-w*.5} ${d-32}Q${-w*.4} ${d-12} ${-w*.16} ${d-16}Q${-w*.5} ${d+8} ${-w} ${d-6}Z" fill="#fff"/>`+
+ (luces?[-.45,-.05,.35,.7].map((k,i)=>`<circle cx="${w*k}" cy="${d-10-(i%2)*14}" r="5" fill="${['#ffd98a','#ff7d75','#fff'][i%3]}"/>`).join(''):'')).join('')+
+ (luces?'<path d="M0 -232L7 -213L27 -212L11 -200L17 -180L0 -192L-17 -180L-11 -200L-27 -212L-7 -213Z" fill="#ffe3a0"/>':'')+'</g>';
+$('lejos').innerHTML=[[60,592,.5],[130,584,.7],[400,566,.55],[470,572,.75],[700,574,.6],[770,568,.8],[860,562,.5],[1130,566,.7]].map(([x,y,s])=>pino(x,y,s,'#5f7f86','#4c6a76')).join('');
+$('cerca').innerHTML=[[60,690,1.15],[425,676,.8],[1110,680,1.1]].map(([x,y,s])=>pino(x,y,s,'#1f6a50','#154a3d')).join('')+pino(860,694,1.6,'#1f6a50','#154a3d',1);
+$('corona').innerHTML=Array.from({length:30},(_,i)=>{const t=i*12;return `<g transform="translate(200 124) rotate(${t})"><path d="M0 -${84+i%2*14}q26 -22 46 -4q-18 24 -46 4Z" fill="${i%2?'#1f6a50':'#154a3d'}"/></g>`}).join('')+
+ Array.from({length:8},(_,i)=>{const a=(i*45+10)*Math.PI/180;return `<circle cx="${200+92*Math.cos(a)}" cy="${124+92*Math.sin(a)}" r="8" fill="#ffb3a8"/>`}).join('')+
+ '<path d="M200 164C152 132 156 92 180 92Q195 92 200 108Q205 92 220 92C244 92 248 132 200 164Z" fill="#fff4ec"/>';
+$('nieve').innerHTML=Array.from({length:42},()=>{const s=R(3,8),d=R(9,20);return `<i style="left:${R(-5,100)}%;width:${s}px;height:${s}px;opacity:${R(.45,.95)};--x:${R(-60,60)}px;animation-duration:${d}s;animation-delay:-${R(0,d)}s"></i>`}).join('');
+
+// Cajita de música: Noche de paz
+const N={C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,F5:77};
+const a='G4 3 A4 1 G4 2 E4 6 ', b='A4 4 A4 2 C5 3 B4 1 A4 2 '+a;
+const notas=(a+a+'D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 '+b+b+'D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12').split(' ');
+let ctx,timer,suena=false,k=0,t=0;
+const toca=()=>{ // programa las notas con un segundo de adelanto
+  while(t<ctx.currentTime+1){
+    const f=440*2**((N[notas[k]]+12-69)/12);
+    for(const [m,v] of [[1,.09],[3,.018]]){
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);
+      o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.9);
+    }
+    t+=notas[k+1]*.3;k=(k+2)%notas.length;
+  }
+};
+const musica=on=>{
+  suena=on;clearInterval(timer);
+  try{
+    if(on){
+      const C=window.AudioContext||window.webkitAudioContext;
+      if(ctx)ctx.close();
+      ctx=new C();ctx.resume().catch(()=>{});k=0;t=ctx.currentTime+.3;toca();timer=setInterval(toca,300);
+    }else if(ctx)ctx.suspend();
+  }catch(e){suena=false}
+  $('musica').textContent=suena?'Quitar música':'Poner música';
+};
+$('musica').onclick=()=>musica(!suena);
+
+// Tarjetas
+const pista=$('pista'),cs=[...pista.children];let n=0;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pinta=()=>{$('cuenta').textContent=`${n+1} de ${cs.length}`;$('antes').disabled=n===0;$('despues').disabled=n===cs.length-1};
+const paso=cs.length&&(()=>cs[1].offsetLeft-cs[0].offsetLeft);
+const va=(i,b=quieto?'auto':'smooth')=>pista.scrollTo({left:Math.max(0,Math.min(cs.length-1,i))*paso(),behavior:b});
+pista.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(cs.length-1,Math.round(pista.scrollLeft/paso())));if(i!==n){n=i;pinta()}});
+$('antes').onclick=()=>va(n-1);$('despues').onclick=()=>va(n+1);
+addEventListener('keydown',e=>{if($('cartas').hidden)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();va(n+d)}});
+pinta();
+
+// Abrir y cerrar
+let abierto=false;
+$('regalo').onclick=()=>{
+  if(abierto)return;abierto=true;B.classList.add('abre');musica(true);
+  setTimeout(()=>{B.classList.add('fuera');$('cartas').hidden=false;$('cartas').prepend($('nieve'));$('portada').inert=true;va(0,'auto');pista.focus({preventScroll:true})},quieto?0:1300);
+};
+$('cerrar').onclick=()=>{musica(false);$('cartas').hidden=true;B.append($('nieve'));$('portada').inert=false;B.classList.remove('abre','fuera');abierto=false;$('regalo').focus()};
+}
+</script>
+</body>
+</html>
